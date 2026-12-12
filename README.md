@@ -7,10 +7,10 @@ This is the **desktop version** of the forum module of a travel agency project d
 ## Features
 
 - **Posts**: create, edit and delete posts with a description and a photo
-- **Feed**: home feed of all posts, with a full-screen post view (image + comments side by side)
+- **Feed**: home feed of all posts, with a detailed post view (image + comments side by side)
 - **Emoji reactions**: ❤️ 😂 😮 😢 ✈️ (one reaction per user per post)
 - **Comments**: add and delete comments on any post
-- **Search & filters**: search by keyword, sort by date or by popularity
+- **Search & filters**: search by keyword, date range and minimum likes; sort by date or by likes
 - **Profile**: profile photo, username change, grid of my posts, multi-select delete
 - **Statistics dashboard**: posts per month, reactions and comments received, reaction breakdown
 - **Dark mode**: light / dark theme toggle
