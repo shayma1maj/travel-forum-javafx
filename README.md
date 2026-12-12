@@ -1,31 +1,44 @@
 # Travel forum (JavaFX)
 
 Desktop version of the forum I built for a travel agency app (team project at ESPRIM, 2026). The forum was my part of the project.
-It's basically a mini social network for travel photos: you post a picture with a description, people react and comment.
 
-The web version (Symfony) is here: [easytravel](https://github.com/shayma1maj/easytravel)
+It's a mini social network for travel photos: you post a picture with a description, other people react and comment.
 
-## What it does
+The web version, made with Symfony, is here: [easytravel](https://github.com/shayma1maj/easytravel)
 
-- create, edit and delete posts (a photo with some text)
-- emoji reactions ❤️ 😂 😮 😢 ✈️ (one per user per post)
-- comments
-- search by keyword, date and minimum likes, sort by date or likes
-- profile page with my posts, profile photo, change username, delete several posts at once
-- small stats dashboard (posts per month, reactions and comments received)
-- dark mode
+## Features
 
-## Built with
+- Create, edit and delete posts (a photo with some text)
+- Emoji reactions ❤️ 😂 😮 😢 ✈️, one per user per post
+- Comments
+- Search by keyword, date and minimum number of likes, and sort by date or by likes
+- Profile page with my posts, profile photo, change of username, and deleting several posts at once
+- A small stats dashboard: posts per month, reactions and comments received
+- Dark mode
 
-Java 17, JavaFX 21 (FXML and CSS), MySQL with JDBC, Maven. The code follows MVC with a DAO class for all the SQL.
+## How it's organized
+
+The code follows MVC:
+
+- **Model:** the `Post` class, which represents one post
+- **View:** the FXML file and the CSS for the main window
+- **Controller:** `ForumController`, which reacts to clicks and refreshes the screen
+- **DAO:** `PostDAO` contains every SQL query, so the controller never talks to the database directly. `DatabaseConnection` opens the connection to MySQL with JDBC.
+
+Most of the interface is built in Java code instead of FXML. The cards for posts, comments and dialogs depend on what's in the database, so they have to be created at run time.
+
+## Database
+
+Four tables: `users`, `posts`, `comments` and `reactions`. The script is in `database/schema.sql`. A reaction stores the user and the post, which lets the app check that someone reacts only once to the same post.
 
 ## Run it
 
 1. Create the database: `mysql -u root -p < database/schema.sql`
-2. Put your MySQL user and password in `dao/DatabaseConnection.java`
-3. `mvn clean javafx:run`
+2. Put your MySQL user and password in the `DatabaseConnection` class
+3. Run `mvn clean javafx:run`
 
-## Notes
+Built with Java 17, JavaFX 21, MySQL, JDBC and Maven.
 
-Most of the UI is built directly in Java code instead of FXML, because the cards (posts, comments, dialogs) are generated dynamically from the database.
-One bug I found later: the default avatar was a WebP file renamed to .png, and JavaFX can't read WebP, so it never showed. Replaced it with a real PNG.
+## A bug I found later
+
+The default avatar never showed up. It turned out the file was a WebP image renamed to .png, and JavaFX can't read WebP. I replaced it with a real PNG.
