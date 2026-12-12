@@ -18,12 +18,7 @@ The web version, made with Symfony, is here: [easytravel](https://github.com/sha
 
 ## How it's organized
 
-The code follows MVC:
-
-- **Model:** the `Post` class, which represents one post
-- **View:** the FXML file and the CSS for the main window
-- **Controller:** `ForumController`, which reacts to clicks and refreshes the screen
-- **DAO:** `PostDAO` contains every SQL query, so the controller never talks to the database directly. `DatabaseConnection` opens the connection to MySQL with JDBC.
+The code follows MVC. `Post` is the model, the FXML file and the CSS are the view, and `ForumController` handles the clicks and refreshes the screen. All the SQL is in `PostDAO`, so the controller never talks to the database directly, and `DatabaseConnection` opens the JDBC connection to MySQL.
 
 Most of the interface is built in Java code instead of FXML. The cards for posts, comments and dialogs depend on what's in the database, so they have to be created at run time.
 
