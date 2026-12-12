@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
-    <artifactId>WorkshopJdbc-3A14</artifactId>
+    <groupId>com.agencevoyage</groupId>
+    <artifactId>travel-forum-javafx</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -22,7 +22,7 @@
             <version>8.0.33</version>
         </dependency>
 
-        <!-- JavaFX - TOUS les modules nécessaires -->
+        <!-- JavaFX -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-base</artifactId>
