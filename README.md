@@ -1,59 +1,31 @@
-# Travel Forum — Desktop App (JavaFX + MySQL)
+# travel-forum-javafx
 
-A small travel social network built as a desktop application. Users share photos of their trips, react, comment, search posts and follow their own activity through a statistics dashboard.
+Desktop version of the forum I built for a travel agency app (school project at ESPRIM, 2026).
+It's basically a mini social network for travel photos: you post a picture with a description, people react and comment.
 
-This is the **desktop version** of the forum module of a travel agency project developed at **ESPRIM** (engineering school, Tunisia). The web version, built with Symfony, is here: [easytravel](https://github.com/shayma1maj/easytravel).
+The web version (Symfony) is here: [easytravel](https://github.com/shayma1maj/easytravel)
 
-## Features
+## What it does
 
-- **Posts**: create, edit and delete posts with a description and a photo
-- **Feed**: home feed of all posts, with a detailed post view (image + comments side by side)
-- **Emoji reactions**: ❤️ 😂 😮 😢 ✈️ (one reaction per user per post)
-- **Comments**: add and delete comments on any post
-- **Search & filters**: search by keyword, date range and minimum likes; sort by date or by likes
-- **Profile**: profile photo, username change, grid of my posts, multi-select delete
-- **Statistics dashboard**: posts per month, reactions and comments received, reaction breakdown
-- **Dark mode**: light / dark theme toggle
+- create / edit / delete posts (photo + text)
+- emoji reactions ❤️ 😂 😮 😢 ✈️ (one per user per post)
+- comments
+- search by keyword, date and minimum likes, sort by date or likes
+- profile page with my posts, profile photo, change username, delete several posts at once
+- small stats dashboard (posts per month, reactions and comments received)
+- dark mode
 
-## Tech stack
+## Built with
 
-| Layer | Technology |
-|---|---|
-| Language | Java 17 |
-| UI | JavaFX 21 (FXML + CSS) |
-| Database | MySQL 8 (JDBC) |
-| Build | Maven |
-| Architecture | MVC + DAO pattern |
+Java 17, JavaFX 21 (FXML + CSS), MySQL with JDBC, Maven. The code follows MVC with a DAO class for all the SQL.
 
-## Project structure
+## Run it
 
-```
-src/main/java/
-├── mains/MainFX.java                    # Entry point
-└── com/agencevoyage/
-    ├── controller/ForumController.java  # UI logic (feed, profile, stats, dialogs)
-    ├── dao/DatabaseConnection.java      # JDBC connection
-    ├── dao/PostDAO.java                 # SQL queries (posts, reactions, comments, users)
-    └── model/Post.java                  # Post entity
-src/main/resources/
-├── Forum.fxml                           # Main layout
-├── style.css                            # Styles
-└── default_avatar.png
-database/schema.sql                      # Database schema
-```
+1. Create the database: `mysql -u root -p < database/schema.sql`
+2. Put your MySQL user/password in `dao/DatabaseConnection.java`
+3. `mvn clean javafx:run`
 
-## Getting started
+## Notes
 
-1. Create the database (MySQL running on `localhost:3306`):
-   ```bash
-   mysql -u root -p < database/schema.sql
-   ```
-2. Set your MySQL user and password in `src/main/java/com/agencevoyage/dao/DatabaseConnection.java`.
-3. Run the app:
-   ```bash
-   mvn clean javafx:run
-   ```
-
-## Author
-
-**Chaima Majdoub**, Data Science & AI engineering student at ESPRIM, Tunisia.
+Most of the UI is built directly in Java code instead of FXML, because the cards (posts, comments, dialogs) are generated dynamically from the database.
+One bug I found later: the default avatar was a WebP file renamed to .png, and JavaFX can't read WebP, so it never showed. Replaced it with a real PNG.
