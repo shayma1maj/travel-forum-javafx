@@ -1,6 +1,6 @@
 # travel-forum-javafx
 
-Desktop version of the forum I built for a travel agency app (school project at ESPRIM, 2026).
+Desktop version of the forum I built for a travel agency app (team project at ESPRIM, 2026). The forum was my part of the project.
 It's basically a mini social network for travel photos: you post a picture with a description, people react and comment.
 
 The web version (Symfony) is here: [easytravel](https://github.com/shayma1maj/easytravel)
